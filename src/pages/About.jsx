@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import ResourceStore from "./store/ResourceStore";
+import { useResourceStore } from "../contexts/ResourceStoreContext";
 import {
   getPublicCourses,
   INSTITUTE_INFO,
@@ -413,10 +415,12 @@ const TABS = [
   { key: "about", label: "About" },
   { key: "courses", label: "Courses" },
   { key: "rulebook", label: "Rule Book" },
+  { key: "resources", label: "Resources" },
 ];
 
-const About = () => {
-  const [activeTab, setActiveTab] = useState("about");
+const About = ({ initialTab = "about" }) => {
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const { cart } = useResourceStore();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-950 dark:to-indigo-950">
@@ -445,6 +449,7 @@ const About = () => {
               }`}
             >
               {tab.label}
+              {tab.key === "resources" && cart.length > 0 && ` (${cart.length})`}
             </button>
           ))}
         </div>
@@ -453,6 +458,7 @@ const About = () => {
       {activeTab === "about" && <AboutTab />}
       {activeTab === "courses" && <CoursesTab />}
       {activeTab === "rulebook" && <RuleBookTab />}
+      {activeTab === "resources" && <ResourceStore />}
     </div>
   );
 };

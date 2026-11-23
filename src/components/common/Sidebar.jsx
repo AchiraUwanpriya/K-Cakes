@@ -25,6 +25,7 @@ const Sidebar = () => {
     { name: "Payments", href: "/admin/payment-history", icon: "payments" },
     { name: "Reports", href: "/admin/reports", icon: "document-text" },
     { name: "Settings", href: "/admin/settings", icon: "cog" },
+    { name: "Resource Requests", href: "/admin/resource-requests", icon: "document-text" },
   ];
 
   const teacherNavigation = [
@@ -63,6 +64,7 @@ const Sidebar = () => {
     },
     { name: "Payments view", href: "/student/payment-view", icon: "payments" },
     { name: "Reports", href: "/student/report-view", icon: "document-text" },
+    { name: "Resources", href: "/student/resources", icon: "document-text" },
   ];
 
   const navigation =

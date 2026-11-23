@@ -1,9 +1,11 @@
 import { Link, Outlet } from "react-router-dom";
 import {useAuth} from "../contexts/AuthContext";
 import {INSTITUTE_INFO} from "../services/aboutService";
+import { useResourceStore } from "../contexts/ResourceStoreContext";
 
 const AboutusLayout = () => {
     const {isAuthenticated} = useAuth();
+    const { buyer, logoutVisitor } = useResourceStore();
 
     return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900">
@@ -21,12 +23,23 @@ const AboutusLayout = () => {
             </span>
           </Link>
 
-          <Link
-            to={isAuthenticated ? "/" : "/login"}
-            className="inline-flex items-center px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors"
-          >
-            {isAuthenticated ? "My dashboard" : "Log in"}
-          </Link>
+          <div className="flex items-center gap-3">
+            {buyer?.type === "Visitor" && (
+              <button
+                onClick={logoutVisitor}
+                className="hidden sm:inline text-xs text-gray-500 hover:text-rose-600"
+                title="Log out of visitor account"
+              >
+                {buyer.id} · Log out
+              </button>
+            )}
+            <Link
+              to={isAuthenticated ? "/" : "/login"}
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              {isAuthenticated ? "My dashboard" : "Log in"}
+            </Link>
+          </div>
         </div>
       </header>
 

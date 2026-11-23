@@ -265,6 +265,9 @@ import TeacherPaymentHistory from './pages/teacher/TeacherPaymentHistory'; // Ad
 import About from "./pages/About";
 import PublicLayout from "./layouts/aboutusLayout";
 import UserGuide from "./pages/UserGuide";
+import ResourceStore from "./pages/store/ResourceStore";
+import VisitorAuth from "./pages/store/VisitorAuth";
+import AdminResourceRequests from "./pages/admin/ResourceRequests";
 
 // True once this browser has had a successful login (set in AuthContext)
 const hasLoggedInBefore = () => {
@@ -323,6 +326,7 @@ const RoutesConfig = () => {
           <Route path="reports" element={<AdminReports />} />
           <Route path="notices" element={<AdminNotices />} />
           <Route path="website-courses" element={<AdminWebsiteCourses />} />
+          <Route path="resource-requests" element={<AdminResourceRequests />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>
         {/* Teacher Routes */}
@@ -384,6 +388,7 @@ const RoutesConfig = () => {
           <Route path="attendance" element={<StudentAttendance />} />
           <Route path="materials" element={<StudentMaterials />} />
           <Route path="notices" element={<StudentNotices />} />
+          <Route path="resources" element={<ResourceStore />} />
           <Route path="complaints" element={<StudentComplaints />} />
         </Route>
 
@@ -422,6 +427,8 @@ const RoutesConfig = () => {
             }
           />
           <Route path="/website" element={<About />} />
+          <Route path="/resources" element={<About initialTab="resources" />} />
+          <Route path="/visitor-login" element={<VisitorAuth />} />
         </Route>
 
         {/* Shared Subject view route (accessible by authenticated users)

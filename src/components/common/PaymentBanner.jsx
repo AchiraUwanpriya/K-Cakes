@@ -1,12 +1,15 @@
 import { LockClosedIcon, BellAlertIcon } from "@heroicons/react/24/outline";
 import { usePaymentAccess } from "../../contexts/PaymentAccessContext";
+import { useLocation } from "react-router-dom";
 
 const className = (a) =>
   [a.courseName, a.subjectName].filter(Boolean).join(" / ") || "Class";
 
 const PaymentBanner = () => {
   const { locked, reminders } = usePaymentAccess();
+  const { pathname } = useLocation();
 
+  if (pathname.startsWith("/student/resources")) return null;
   if (!locked.length && !reminders.length) return null;
 
   return (
