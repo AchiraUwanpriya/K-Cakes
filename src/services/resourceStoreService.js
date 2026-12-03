@@ -23,6 +23,12 @@ const mapResource = (r) => ({
   includedForStudents: pick(r, "includeForStudents", "IncludeForStudents", false),
   thumbnailUrl: pick(r, "thumbnailURL", "ThumbnailURL", ""),
   resourceUrl: pick(r, "resourceURL", "ResourceURL", ""),
+  fileType: pick(r, "fileType", "FileType", ""),
+  files: (pick(r, "files", "Files", []) || []).map((f) => ({
+    id: f.fileID ?? f.FileID ?? 0,
+    name: f.name ?? f.Name ?? "",
+    type: f.fileType ?? f.FileType ?? "",
+  })),
 });
 
 const mapRequest = (r) => ({
@@ -138,4 +144,31 @@ export const saveResource = async (id, f, onProgress) => {
       if (onProgress && e.total) onProgress(Math.round((e.loaded * 100) / e.total));
     },
   });
+};
+
+
+const mapFile = (f) => ({
+  id: f.fileID ?? f.FileID ?? 0,
+  name: f.name ?? f.Name ?? "",
+  type: f.fileType ?? f.FileType ?? "",
+});
+
+export const getResourceFiles = async (resourceId) => {
+  const { data } = await axios.get(`/ResourceStore/Resources/${resourceId}/Files`);
+  return (data || []).map(mapFile);
+};
+
+export const addResourceFiles = async (resourceId, fileList, onProgress) => {
+  const form = new FormData();
+  Array.from(fileList).forEach((f) => form.append("files", f));
+  const { data } = await axios.post(`/ResourceStore/Resources/${resourceId}/Files`, form, {
+    onUploadProgress: (e) =>
+      onProgress && e.total && onProgress(Math.round((e.loaded * 100) / e.total)),
+  });
+  return (data || []).map(mapFile);
+};
+
+export const removeResourceFile = async (resourceId, fileId) => {
+  const { data } = await axios.post(`/ResourceStore/Resources/${resourceId}/Files/${fileId}/Remove`);
+  return (data || []).map(mapFile);
 };

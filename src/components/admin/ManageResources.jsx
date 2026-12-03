@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { money } from "../../utils/resourceStoreData";
 import { apiError, getAllResources, saveResource } from "../../services/resourceStoreService";
 import { Thumb } from "../store/StoreParts";
+import ResourceFilesEditor from "./ResourceFilesEditor";
 
 
 const EMPTY = {
@@ -122,10 +123,10 @@ const ManageResources = () => {
             </label>
 
             <label className={`${label} sm:col-span-2`}>
-              Resource file (MP4 or WebM){editing !== "new" && " - leave empty to keep the current file"}
+              Main file (video or document){editing !== "new" && " - leave empty to keep the current file"}
               <input
                 type="file"
-                accept="video/mp4,video/webm,.mp4,.webm"
+                accept=".mp4,.webm,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"
                 className={field}
                 onChange={(e) => setForm({ ...form, file: e.target.files[0] || null })}
               />
@@ -133,6 +134,16 @@ const ManageResources = () => {
                 <span className="mt-1 block text-xs text-gray-500">Current file: {editing.resourceUrl}</span>
               )}
             </label>
+
+            <div className="sm:col-span-2">
+              {editing !== "new" ? (
+                <ResourceFilesEditor resourceId={editing.id} />
+              ) : (
+                <p className="text-xs text-gray-500">
+                  Save the resource first, then click Edit to attach more files.
+                </p>
+              )}
+            </div>
 
             <label className={`${label} sm:col-span-2`}>
               Thumbnail (optional, JPG or PNG)

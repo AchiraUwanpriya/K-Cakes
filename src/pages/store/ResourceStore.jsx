@@ -110,9 +110,13 @@ const ResourceStore = () => {
                     </div>
                     <h3 className="mt-1 font-semibold text-gray-900 dark:text-white">{r.title}</h3>
                     <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{r.description}</p>
-                    <p className="mt-2 text-xs text-gray-500">
-                      {r.lessons} lessons · {r.duration}
-                    </p>
+                    {(r.lessons > 0 || r.duration) && (
+                      <p className="mt-2 text-xs text-gray-500">
+                        {r.lessons > 0 && `${r.lessons} lessons`}
+                        {r.lessons > 0 && r.duration && " · "}
+                        {r.duration}
+                      </p>
+                    )}
                     <div className="mt-3 flex items-center justify-between">
                       <span className="font-bold text-gray-900 dark:text-white">{money(r.price)}</span>
                       {st === "owned" ? (

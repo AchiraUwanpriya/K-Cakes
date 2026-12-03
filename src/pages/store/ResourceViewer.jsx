@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useResourceStore } from "../../contexts/ResourceStoreContext";
 import { apiError, streamUrl, thumbUrl, watchResource } from "../../services/resourceStoreService";
 import { Icon, Thumb } from "../../components/store/StoreParts";
+import ResourceFilesViewer from "../../components/store/ResourceFilesViewer";
 
 // Shown inside the Resources page (no separate route)
 const ResourceViewer = ({ resourceId, onBack, onSelect }) => {
@@ -48,7 +49,28 @@ const ResourceViewer = ({ resourceId, onBack, onSelect }) => {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div>
-          {resource.resourceUrl ? (
+          {resource.resourceUrl && (resource.files || []).length > 1 ? (
+            <ResourceFilesViewer key={resource.id} resource={resource} buyer={buyer} />
+          ) : resource.resourceUrl && resource.fileType === "pdf" ? (
+            <iframe
+              title={resource.title}
+              className="h-[75vh] w-full rounded-xl border border-gray-200 bg-white dark:border-gray-700"
+              src={streamUrl(resource.id, buyer.type, buyer.numericId)}
+            />
+          ) : resource.resourceUrl && !["mp4", "webm"].includes(resource.fileType) ? (
+            <div className="rounded-xl border border-gray-200 bg-white p-8 text-center dark:border-gray-700 dark:bg-gray-800">
+              <Icon name="file" className="mx-auto h-10 w-10 text-rose-600" />
+              <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                This resource is a {resource.fileType.toUpperCase()} file.
+              </p>
+              <a
+                href={streamUrl(resource.id, buyer.type, buyer.numericId)}
+                className="mt-4 inline-flex rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+              >
+                Download
+              </a>
+            </div>
+          ) : resource.resourceUrl ? (
             <video
               key={resource.id}
               controls
@@ -66,9 +88,13 @@ const ResourceViewer = ({ resourceId, onBack, onSelect }) => {
             </div>
           )}
           <h1 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">{resource.title}</h1>
-          <p className="mt-1 text-sm text-gray-500">
-            {resource.lessons} lessons · {resource.duration}
-          </p>
+          {(resource.lessons > 0 || resource.duration) && (
+            <p className="mt-1 text-sm text-gray-500">
+              {resource.lessons > 0 && `${resource.lessons} lessons`}
+              {resource.lessons > 0 && resource.duration && " · "}
+              {resource.duration}
+            </p>
+          )}
           <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{resource.description}</p>
         </div>
 

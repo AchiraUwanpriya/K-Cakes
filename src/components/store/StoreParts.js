@@ -47,7 +47,11 @@ export const Thumb = ({ resource, small = false, className = "" }) => (
         small ? "h-6 w-6" : "h-11 w-11"
       }`}
     >
-      <Icon name="play" filled className={small ? "h-3 w-3" : "h-5 w-5"} />
+      {["", "mp4", "webm"].includes(resource.fileType || "") ? (
+        <Icon name="play" filled className={small ? "h-3 w-3" : "h-5 w-5"} />
+      ) : (
+        <Icon name="file" className={small ? "h-3 w-3" : "h-5 w-5"} />
+      )}
     </span>
     {!small && resource.duration && (
       <span className="absolute bottom-2 right-2 rounded-md bg-black/65 px-2 py-0.5 text-[11px] font-semibold text-white">
